@@ -1,0 +1,207 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог продукции - PrintHub</title>
+    <link rel="stylesheet" href="css/style.css?v=20260604-cart-lg">
+    <link rel="stylesheet" href="css/auth.css?v=20260609-account-chip">
+    <link rel="stylesheet" href="css/responsive.css?v=20260609-nav-hover">
+    <link rel="stylesheet" href="css/ui-components.css?v=20260604-cart-lg">
+    <link rel="stylesheet" href="css/typography-scale.css?v=20260604-nav-lg">
+    <link rel="stylesheet" href="css/page-readability.css?v=20260604-catalog-align">
+    <link rel="stylesheet" href="css/cabinet-readability.css?v=20260609-password-toggle">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-print"></i>
+                <h1>Print<span>Hub</span></h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html" class="active">Каталог</a></li>
+                    <li><a href="constructor.html">Конструктор</a></li>
+                    <li><a href="calculator.html">Калькулятор</a></li>
+                    <li><a href="personal.html">Личный кабинет</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">Войти</button>
+                    <button class="btn btn-primary" id="registerBtn">Регистрация</button>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;"></div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Catalog Section -->
+    <section class="catalog">
+        <div class="container">
+            <div class="page-header">
+                <h1>Каталог продукции</h1>
+                <p>Широкий выбор полиграфической продукции для вашего бизнеса</p>
+            </div>
+
+            <div class="catalog-controls">
+                <div class="search-box">
+                    <input type="text" placeholder="Поиск продукции..." id="searchInput">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="filter-sort">
+                    <select id="categoryFilter">
+                        <option value="all">Все категории</option>
+                        <option value="visiting-cards">Визитки</option>
+                        <option value="flyers">Листовки</option>
+                        <option value="calendars">Календари</option>
+                        <option value="badges">Бейджи</option>
+                    </select>
+                    <select id="sortSelect">
+                        <option value="popular">По популярности</option>
+                        <option value="price-low">Сначала дешевые</option>
+                        <option value="price-high">Сначала дорогие</option>
+                        <option value="name">По названию</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products loaded by JavaScript -->
+            </div>
+
+            <div class="pagination">
+                <button class="btn btn-outline" disabled>Назад</button>
+                <span class="page-info">Страница 1 из 1</span>
+                <button class="btn btn-outline" disabled>Вперед</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modals -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Вход в аккаунт</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                    <div class="error-message"></div>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="loginPassword" required>
+                        <i class="fas fa-eye password-toggle" id="passwordToggle"></i>
+                    </div>
+                    <div class="error-message"></div>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox">
+                        <input type="checkbox" id="rememberMe">
+                        <span>Запомнить меня</span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Войти</button>
+            </form>
+            <div class="auth-switch">
+                <p>Нет аккаунта? <a href="#" id="switchToRegister">Зарегистрироваться</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Регистрация</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Фамилия и имя</label>
+                    <input type="text" id="registerName" required placeholder="Иванов Иван" autocomplete="name">
+                    <div class="error-message"></div>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                    <div class="error-message"></div>
+                </div>
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="tel" id="registerPhone" required>
+                    <div class="error-message"></div>
+                </div>
+                <div class="form-group">
+                    <label>Пароль</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="registerPassword" required minlength="8">
+                        <i class="fas fa-eye password-toggle" data-target="registerPassword"></i>
+                    </div>
+                    <div class="error-message"></div>
+                </div>
+                <div class="form-group">
+                    <label>Подтверждение пароля</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="registerConfirm" required minlength="8">
+                        <i class="fas fa-eye password-toggle" data-target="registerConfirm"></i>
+                    </div>
+                    <div class="error-message"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Зарегистрироваться</button>
+            </form>
+            <div class="auth-switch">
+                <p>Уже есть аккаунт? <a href="#" id="switchToLogin">Войти</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-print"></i>
+                        <h2>Print<span>Hub</span></h2>
+                    </div>
+                    <p>Профессиональная полиграфия онлайн с 2026 года</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@printhub.ru</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Полиграфистов, 15</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Часы работы</h3>
+                    <p>Пн-Пт: 9:00 - 18:00</p>
+                    <p>Сб: 10:00 - 16:00</p>
+                    <p>Вс: выходной</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PrintHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js?v=20260528-2"></script>
+    <script src="js/product-images.js?v=20260529-local-png"></script>
+    <script src="js/auth.js?v=20260609-account-chip"></script>
+    <script src="js/main.js?v=20260528-2"></script>
+    <script src="js/catalog.js?v=20260604-cta-center"></script>
+</body>
+</html>

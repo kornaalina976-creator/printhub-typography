@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#edf7f0"/><stop offset="100%" stop-color="#cde8d5"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <rect x="220" y="160" width="760" height="580" rx="20" fill="#fbfffc" stroke="#3f8f63" stroke-width="8"/>
+  <text x="600" y="430" text-anchor="middle" font-family="Arial" font-size="66" fill="#2f6e4d">Календари - ракурс 1</text>
+  <text x="600" y="505" text-anchor="middle" font-family="Arial" font-size="34" fill="#3f6b55">Квартальный</text>
+</svg>

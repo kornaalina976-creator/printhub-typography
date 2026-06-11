@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e9f6ff"/><stop offset="100%" stop-color="#c7e7ff"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <rect x="280" y="190" width="640" height="520" rx="18" fill="#fafdff" stroke="#2f78ad" stroke-width="8"/>
+  <text x="600" y="430" text-anchor="middle" font-family="Arial" font-size="66" fill="#1f5e89">Листовки - ракурс 2</text>
+  <text x="600" y="505" text-anchor="middle" font-family="Arial" font-size="34" fill="#2f4f66">Формат A5</text>
+</svg>

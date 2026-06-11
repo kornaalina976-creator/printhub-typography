@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#edeff5"/><stop offset="100%" stop-color="#cfd7ea"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <rect x="180" y="240" width="840" height="420" rx="34" fill="#f8fbff" stroke="#4b5f8a" stroke-width="6"/>
+  <text x="600" y="430" text-anchor="middle" font-family="Arial" font-size="64" fill="#23344a">Визитки - ракурс 2</text>
+  <text x="600" y="500" text-anchor="middle" font-family="Arial" font-size="34" fill="#3f5471">Soft Touch стиль</text>
+</svg>

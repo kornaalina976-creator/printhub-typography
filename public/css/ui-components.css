@@ -1,0 +1,474 @@
+/* ==========================================================================
+   PrintHub — единая система кнопок и навигации (все страницы)
+   ========================================================================== */
+
+:root {
+    --ui-radius-pill: 999px;
+    --ui-radius-md: 14px;
+    --ui-radius-sm: 12px;
+    --ui-shadow-soft: 0 8px 24px rgba(23, 50, 67, 0.08);
+    --ui-shadow-btn: 0 10px 22px rgba(214, 103, 42, 0.22);
+    --ui-shadow-nav-active: 0 8px 18px rgba(27, 52, 68, 0.2);
+    --ui-transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    --ui-nav-bg: rgba(31, 58, 74, 0.05);
+    --ui-nav-hover: rgba(31, 58, 74, 0.09);
+}
+
+/* —— Верхнее меню —— */
+header nav ul {
+    gap: 8px;
+    padding: 6px;
+    border-radius: var(--ui-radius-pill);
+    background: var(--ui-nav-bg);
+    border: 1px solid rgba(31, 58, 74, 0.06);
+}
+
+header nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 14px 22px;
+    border-radius: var(--ui-radius-pill);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: #1a3342;
+    text-decoration: none;
+    border: 1px solid transparent;
+    background: transparent;
+    transition:
+        color var(--ui-transition),
+        background var(--ui-transition),
+        border-color var(--ui-transition),
+        box-shadow var(--ui-transition),
+        transform var(--ui-transition);
+}
+
+header nav a:hover:not(.active) {
+    color: #173243;
+    background: #fff;
+    border-color: rgba(31, 58, 74, 0.08);
+    box-shadow: 0 4px 12px rgba(23, 50, 67, 0.06);
+    transform: none;
+}
+
+header nav a.active {
+    color: #fffdf9;
+    background: linear-gradient(145deg, #1b3444 0%, #2a5068 100%);
+    border-color: rgba(27, 52, 68, 0.35);
+    box-shadow: var(--ui-shadow-nav-active);
+}
+
+header nav a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* —— Базовая кнопка —— */
+.btn,
+button.btn,
+a.btn,
+input[type="submit"].btn,
+input[type="button"].btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 22px;
+    border-radius: var(--ui-radius-pill);
+    border: 1px solid transparent;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+        transform var(--ui-transition),
+        box-shadow var(--ui-transition),
+        background var(--ui-transition),
+        border-color var(--ui-transition),
+        color var(--ui-transition);
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled,
+.btn[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* Primary */
+.btn-primary {
+    color: #fffdf9;
+    background: linear-gradient(145deg, #d6672a 0%, #e8873f 55%, #ef9a4f 100%);
+    border-color: rgba(198, 88, 30, 0.35);
+    box-shadow: var(--ui-shadow-btn);
+}
+
+.btn-primary:hover:not(:disabled),
+.btn-primary:focus-visible:not(:disabled) {
+    color: #fffdf9;
+    background: linear-gradient(145deg, #c85c22 0%, #df7a32 100%);
+    box-shadow: 0 12px 26px rgba(214, 103, 42, 0.32);
+    transform: translateY(-1px);
+}
+
+/* Outline — без белого фона */
+.btn-outline {
+    color: #173243;
+    background: linear-gradient(145deg, #d4e4ed 0%, #b8d0dc 100%);
+    border-color: rgba(27, 52, 68, 0.28);
+    box-shadow: 0 4px 14px rgba(23, 50, 67, 0.1);
+}
+
+.btn-outline:hover:not(:disabled),
+.btn-outline:focus-visible:not(:disabled) {
+    color: #fffdf9;
+    background: linear-gradient(145deg, #1b3444 0%, #2a5068 100%);
+    border-color: rgba(27, 52, 68, 0.4);
+    box-shadow: var(--ui-shadow-nav-active);
+    transform: translateY(-1px);
+}
+
+/* Danger */
+.btn-danger {
+    color: #fff;
+    background: linear-gradient(145deg, #c94f3d 0%, #e06f5d 100%);
+    border-color: rgba(160, 45, 35, 0.3);
+    box-shadow: 0 8px 20px rgba(201, 79, 61, 0.25);
+}
+
+.btn-danger:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(201, 79, 61, 0.32);
+}
+
+/* Sizes */
+.btn-large {
+    min-height: 52px;
+    padding: 14px 28px;
+    font-size: 17px;
+}
+
+.btn-sm {
+    min-height: 40px;
+    padding: 9px 16px;
+    font-size: 15px;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-icon {
+    min-width: 42px;
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+/* —— Шапка: авторизация и корзина —— */
+.header-actions {
+    gap: 10px;
+}
+
+.auth-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-buttons .btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 16px;
+}
+
+.cart-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: var(--ui-radius-sm);
+    background: linear-gradient(145deg, #d4e4ed 0%, #b8d0dc 100%);
+    border: 1px solid rgba(27, 52, 68, 0.22);
+    color: #173243;
+    text-decoration: none;
+    transition:
+        background var(--ui-transition),
+        border-color var(--ui-transition),
+        box-shadow var(--ui-transition),
+        transform var(--ui-transition);
+}
+
+.cart-icon i,
+.cart-icon .fas {
+    font-size: 30px;
+    line-height: 1;
+}
+
+.cart-icon:hover {
+    background: linear-gradient(145deg, #c5d8e3 0%, #a8c4d4 100%);
+    border-color: rgba(214, 103, 42, 0.35);
+    box-shadow: 0 6px 16px rgba(23, 50, 67, 0.08);
+    transform: translateY(-1px);
+    color: var(--accent);
+}
+
+.cart-count {
+    top: -4px;
+    right: -4px;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 5px;
+    font-size: 12px;
+    font-weight: 700;
+    background: linear-gradient(145deg, #c94f3d, #e06f5d);
+    border: 2px solid #fff;
+    box-shadow: 0 2px 8px rgba(201, 79, 61, 0.35);
+}
+
+.mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ui-radius-sm);
+    background: linear-gradient(145deg, #d4e4ed 0%, #b8d0dc 100%);
+    border: 1px solid rgba(27, 52, 68, 0.22);
+    color: #173243;
+    transition:
+        background var(--ui-transition),
+        border-color var(--ui-transition),
+        box-shadow var(--ui-transition);
+}
+
+.mobile-menu-btn:hover,
+.mobile-menu-btn:focus-visible {
+    background: linear-gradient(145deg, #c5d8e3 0%, #a8c4d4 100%);
+    border-color: rgba(214, 103, 42, 0.3);
+    box-shadow: 0 6px 16px rgba(23, 50, 67, 0.08);
+    color: var(--accent);
+}
+
+/* —— Личный кабинет / админ: боковое меню —— */
+.cabinet-nav .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 12px 18px;
+    border-radius: var(--ui-radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a3342;
+    text-decoration: none;
+    border: 1px solid transparent;
+    background: transparent;
+    transition:
+        background var(--ui-transition),
+        color var(--ui-transition),
+        border-color var(--ui-transition),
+        box-shadow var(--ui-transition),
+        transform var(--ui-transition);
+}
+
+.cabinet-nav .nav-item:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.94);
+    color: #173243;
+    border-color: rgba(31, 58, 74, 0.08);
+    transform: none;
+}
+
+.cabinet-nav .nav-item.active,
+.cabinet-nav .nav-item.active:hover {
+    color: #fffdf9;
+    background: linear-gradient(145deg, #1b3444 0%, #2a5068 100%);
+    border-color: rgba(27, 52, 68, 0.3);
+    box-shadow: var(--ui-shadow-nav-active);
+}
+
+.cabinet-nav .nav-item.active i,
+.cabinet-nav .nav-item.active:hover i {
+    color: #fffdf9;
+    opacity: 1;
+}
+
+.cabinet-nav .nav-item i {
+    width: 20px;
+    font-size: 16px;
+    opacity: 0.92;
+}
+
+/* Кнопки внутри кабинета — те же правила */
+.cabinet-content .btn,
+.personal-cabinet .btn,
+body.admin-page .btn {
+    border-radius: var(--ui-radius-pill);
+}
+
+/* Каталог, калькулятор, карточки */
+.product-price .btn,
+.product-card .btn,
+.popular-products .btn,
+.calc-actions .btn,
+.calc-history-actions .btn,
+.result-card-actions .btn,
+.order-actions .btn,
+.hero-actions .btn,
+.hero-actions .btn-large {
+    min-height: 56px;
+    padding: 14px 34px;
+    font-size: 22px;
+}
+
+.product-price .btn,
+.btn-calculate {
+    width: 100%;
+    justify-content: center;
+}
+
+/* Модальные окна авторизации */
+.modal-content .btn,
+.modal-actions .btn,
+.auth-form .btn {
+    min-height: 44px;
+}
+
+.modal-content .btn-full {
+    width: 100%;
+}
+
+/* Админ: кнопки в карточках заказов */
+body.admin-page .btn-update-status,
+body.admin-page .btn-contact-client {
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: var(--ui-radius-pill);
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: transform var(--ui-transition), box-shadow var(--ui-transition);
+}
+
+body.admin-page .btn-update-status {
+    color: #fffdf9;
+    background: linear-gradient(145deg, #d6672a, #e8873f);
+    box-shadow: 0 6px 16px rgba(214, 103, 42, 0.22);
+}
+
+body.admin-page .btn-contact-client {
+    color: #fffdf9;
+    background: linear-gradient(145deg, #1b3444 0%, #2a5068 100%);
+    border-color: rgba(27, 52, 68, 0.35);
+}
+
+body.admin-page .btn-update-status:hover,
+body.admin-page .btn-contact-client:hover {
+    transform: translateY(-1px);
+}
+
+/* Конструктор: шаги и действия */
+.constructor-step-badge,
+.order-flow-step {
+    font-weight: 600;
+}
+
+/* Сглаживаем старый сильный hover */
+.btn:hover:not(:disabled) {
+    text-decoration: none;
+}
+
+/* —— Мобильная навигация —— */
+@media (max-width: 768px) {
+    header nav ul {
+        border-radius: 20px;
+        padding: 10px;
+        background: rgba(255, 249, 242, 0.98);
+        border: 1px solid rgba(31, 58, 74, 0.08);
+        box-shadow: var(--ui-shadow-soft);
+    }
+
+    header nav a {
+        width: 100%;
+        min-height: 52px;
+        padding: 14px 22px;
+        font-size: 20px;
+    }
+
+    header nav a.active {
+        box-shadow: var(--ui-shadow-nav-active);
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .auth-buttons .btn {
+        min-height: 44px;
+        padding: 10px 16px;
+        font-size: 16px;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-buttons {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .auth-buttons .btn {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+/* Согласование с personal.css / admin.css */
+.cabinet-nav .nav-item:hover {
+    transform: none !important;
+}
+
+.personal-cabinet .btn,
+.cabinet-content .btn,
+body.admin-page .cabinet-content .btn {
+    border-radius: var(--ui-radius-pill) !important;
+}
+
+/* Кнопка «Войти» в шапке — не белая, в цвете навигации */
+#loginBtn.btn-outline {
+    color: #fffdf9;
+    background: linear-gradient(145deg, #1b3444 0%, #2a5068 100%);
+    border-color: rgba(27, 52, 68, 0.35);
+    box-shadow: var(--ui-shadow-nav-active);
+}
+
+#loginBtn.btn-outline:hover:not(:disabled),
+#loginBtn.btn-outline:focus-visible:not(:disabled) {
+    color: #fffdf9;
+    background: linear-gradient(145deg, #152a38 0%, #234558 100%);
+    border-color: rgba(27, 52, 68, 0.45);
+    box-shadow: 0 10px 22px rgba(27, 52, 68, 0.28);
+    transform: translateY(-1px);
+}

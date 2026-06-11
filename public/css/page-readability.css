@@ -1,0 +1,729 @@
+/* ==========================================================================
+   Конструктор + Калькулятор — крупный читаемый текст
+   Подключать ПОСЛЕДНИМ на constructor.html и calculator.html
+   ========================================================================== */
+
+/* —— Конструктор: шаги и заголовки —— */
+.constructor-page .page-header h1 {
+    font-size: 48px !important;
+}
+
+.constructor-page .page-header p {
+    font-size: 24px !important;
+}
+
+.constructor-page .constructor-step-badge {
+    font-size: 20px !important;
+    padding: 14px 26px !important;
+}
+
+.constructor-page .constructor-panel h2 {
+    font-size: 36px !important;
+}
+
+.constructor-page .constructor-panel .panel-hint {
+    font-size: 22px !important;
+    margin-bottom: 32px !important;
+}
+
+/* —— Конструктор: категории и продукты —— */
+.constructor-page .category-grid,
+.constructor-page .product-pick-grid {
+    align-items: stretch !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important;
+    gap: 28px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.constructor-page .category-card,
+.constructor-page .product-pick-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 32px 24px !important;
+}
+
+.constructor-page .category-card p,
+.constructor-page .product-pick-card p {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+}
+
+.constructor-page .category-card i,
+.constructor-page .product-pick-card i {
+    font-size: 52px !important;
+    margin-bottom: 16px !important;
+}
+
+.constructor-page .category-card h3,
+.constructor-page .product-pick-card h3 {
+    font-size: 28px !important;
+    margin-bottom: 10px !important;
+}
+
+.constructor-page .category-card p,
+.constructor-page .product-pick-card p {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+}
+
+.constructor-page .product-pick-card .format-tag {
+    font-size: 18px !important;
+    padding: 8px 16px !important;
+    margin-top: auto !important;
+    flex-shrink: 0 !important;
+}
+
+.constructor-page .constructor-back-row .btn-link {
+    font-size: 20px !important;
+}
+
+/* —— Конструктор: студия редактора —— */
+.constructor-page .constructor-toolbar h3,
+.constructor-page .sidebar-right-title {
+    font-size: 26px !important;
+}
+
+.constructor-page .tool-section-title {
+    font-size: 20px !important;
+    margin-bottom: 12px !important;
+}
+
+.constructor-page .constructor-toolbar input[type="text"],
+.constructor-page .constructor-sidebar-left input[type="text"],
+.constructor-page #designText {
+    font-size: 26px !important;
+    padding: 18px 20px !important;
+    min-height: 62px !important;
+    line-height: 1.35 !important;
+}
+
+.constructor-page .constructor-sidebar-left input[type="text"]::placeholder,
+.constructor-page #designText::placeholder {
+    font-size: 26px !important;
+}
+
+.constructor-page .tool-inline-label,
+.constructor-page .tool-file-label {
+    font-size: 20px !important;
+}
+
+.constructor-page .editor-tab {
+    font-size: 20px !important;
+    padding: 14px 16px !important;
+    width: 100% !important;
+    white-space: nowrap !important;
+}
+
+.constructor-page .editor-tabs {
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+.constructor-page .template-pick-label {
+    font-size: 17px !important;
+}
+
+.constructor-page .template-section-hint,
+.constructor-page .tool-hint,
+.constructor-page #selectionHint {
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+}
+
+.constructor-page .editor-topbar-info strong {
+    font-size: 28px !important;
+}
+
+.constructor-page .editor-topbar-info span {
+    font-size: 20px !important;
+    color: #e8f4fc !important;
+    opacity: 1 !important;
+}
+
+.constructor-page .editor-topbar-zoom,
+.constructor-page .editor-topbar-zoom label {
+    font-size: 22px !important;
+}
+
+.constructor-page #canvasZoomValue,
+.constructor-page .editor-zoom-percent {
+    font-size: 28px !important;
+    font-weight: 800 !important;
+    color: #fff !important;
+    min-width: 64px !important;
+}
+
+.constructor-page .editor-topbar-zoom label {
+    font-weight: 700 !important;
+    color: #fff !important;
+}
+
+.constructor-page .editor-topbar-zoom label i {
+    font-size: 20px !important;
+}
+
+.constructor-page .workspace-hints,
+.constructor-page .workspace-hints span {
+    font-size: 18px !important;
+}
+
+.constructor-page .props-block-layers .layers-hint {
+    font-size: 16px !important;
+}
+
+.constructor-page .layer-item-btn,
+.constructor-page .layers-list .layers-empty {
+    font-size: 18px !important;
+    padding: 14px 16px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.constructor-page .layer-item-btn.is-active-layer {
+    font-weight: 700 !important;
+}
+
+.constructor-page .constructor-sidebar-right select {
+    font-size: 19px !important;
+    min-height: 56px !important;
+    padding: 14px 16px !important;
+}
+
+.constructor-page .constructor-sidebar-right input[type="color"],
+.constructor-page .constructor-sidebar-left input[type="color"],
+.constructor-page #bgColor {
+    height: 52px !important;
+}
+
+.constructor-page #fontSizeValue {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+}
+
+.constructor-page .tool-section .btn,
+.constructor-page .editor-footer .btn,
+.constructor-page .layer-buttons .btn {
+    font-size: 18px !important;
+    min-height: 52px !important;
+    padding: 14px 18px !important;
+}
+
+.constructor-page .editor-footer .btn-large {
+    font-size: 20px !important;
+    min-height: 58px !important;
+}
+
+.constructor-page .constructor-toast {
+    font-size: 18px !important;
+    padding: 16px 22px !important;
+}
+
+/* —— Калькулятор: заголовок страницы —— */
+.calculator-page .page-header h1 {
+    font-size: 48px !important;
+}
+
+.calculator-page .page-header p {
+    font-size: 24px !important;
+    line-height: 1.4 !important;
+}
+
+/* —— Калькулятор: шаги заказа и баннер —— */
+.calculator-page .constructor-flow-banner {
+    padding: 18px 22px !important;
+}
+
+.calculator-page .constructor-flow-banner,
+.calculator-page .constructor-flow-text,
+.calculator-page .constructor-order-banner p {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+}
+
+.calculator-page .order-flow-step {
+    font-size: 18px !important;
+    padding: 10px 16px !important;
+    gap: 10px !important;
+}
+
+.calculator-page .order-flow-step span {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 16px !important;
+}
+
+/* —— Калькулятор: параметры —— */
+.calculator-page .param-group label,
+.calculator .param-group label,
+.calculator-page .param-urgency label {
+    font-size: 24px !important;
+    font-weight: 600 !important;
+}
+
+.calculator-page .param-group select,
+.calculator-page .param-group input:not([type="range"]):not([type="checkbox"]),
+.calculator-page .locked-product-card,
+.calculator .param-group select,
+.calculator .param-group input:not([type="range"]):not([type="checkbox"]),
+.calculator .locked-product-card {
+    font-size: 22px !important;
+    padding: 16px 20px !important;
+    min-height: 56px !important;
+}
+
+.calculator-page .checkbox,
+.calculator .checkbox {
+    font-size: 20px !important;
+    padding: 12px 0 !important;
+}
+
+.calculator-page .checkbox span,
+.calculator .checkbox span {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+}
+
+.calculator-page .param-circulation label,
+.calculator-page .circulation-hint,
+.calculator-page .circulation-min-hint,
+.calculator-page .locked-params-hint,
+.calculator-page .readiness-summary,
+.calculator-page .readiness-summary strong,
+.calculator-page .urgency-hint,
+.calculator-page .constructor-upload-note,
+.calculator .param-circulation label,
+.calculator .circulation-hint,
+.calculator .circulation-min-hint,
+.calculator .locked-params-hint,
+.calculator .readiness-summary {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+}
+
+.calculator-page .readiness-days {
+    font-size: 17px !important;
+}
+
+.calculator-page .readiness-block {
+    padding: 16px 18px !important;
+}
+
+.calculator-page .upload-area p,
+.calculator-page .upload-info,
+.calculator .upload-area p,
+.calculator .upload-info {
+    font-size: 20px !important;
+}
+
+.calculator-page .upload-area i {
+    font-size: 40px !important;
+}
+
+.calculator-page .upload-link {
+    font-size: 20px !important;
+}
+
+.calculator-page .uploaded-file-item,
+.calculator-page .uploaded-file-item span {
+    font-size: 20px !important;
+}
+
+/* —— Калькулятор: блок итога —— */
+.calculator-page .result-card h3 {
+    font-size: 28px !important;
+    margin-bottom: 28px !important;
+}
+
+.calculator-page .result-card .price,
+.calculator-page #totalPrice {
+    font-size: 48px !important;
+    margin-bottom: 32px !important;
+}
+
+.calculator-page .price-details .detail-item,
+.calculator-page .detail-item {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 14px !important;
+}
+
+.calculator-page .result-card-actions .btn,
+.calculator-page .result-card .btn-large,
+.calculator-page .result-card .btn-full {
+    font-size: 20px !important;
+    min-height: 58px !important;
+    padding: 16px 26px !important;
+}
+
+/* —— Калькулятор: история расчётов —— */
+.calculator-page .calculation-history h3,
+.calculator .calculation-history h3 {
+    font-size: 28px !important;
+}
+
+.calculator-page .calc-history-info h4,
+.calculator-page .calc-history-info p,
+.calculator-page .no-history,
+.calculator-page .calc-history-date,
+.calculator .calc-history-info h4,
+.calculator .calc-history-info p,
+.calculator .no-history {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+}
+
+/* —— Каталог и популярные товары на главной —— */
+.catalog .product-info h3,
+.products-grid .product-info h3,
+.popular-products .product-info h3 {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+    line-height: 1.25 !important;
+}
+
+.catalog .product-info p,
+.products-grid .product-info p {
+    font-size: 17px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 14px !important;
+    color: #42545f !important;
+}
+
+.catalog .price,
+.products-grid .price,
+.popular-products .price {
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+}
+
+.catalog .product-cta__price,
+.products-grid .product-cta__price {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+}
+
+.catalog .product-cta,
+.products-grid .product-cta {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    position: relative !important;
+    gap: 14px !important;
+    padding: 12px 20px !important;
+    min-height: 48px !important;
+    text-align: center !important;
+}
+
+.catalog .product-cta__price,
+.products-grid .product-cta__price {
+    position: absolute !important;
+    left: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+.catalog .product-cta__label,
+.products-grid .product-cta__label {
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    flex-shrink: 0 !important;
+    text-align: center !important;
+}
+
+/* Каталог: кнопки на одной линии при разной высоте текста */
+.catalog .products-grid {
+    align-items: stretch !important;
+}
+
+.catalog .product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+}
+
+.catalog .product-info {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+}
+
+.catalog .product-info h3,
+.catalog .product-info p {
+    flex: 0 0 auto !important;
+}
+
+.catalog .product-price {
+    margin-top: auto !important;
+    padding-top: 14px !important;
+}
+
+.popular-products .product-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+}
+
+.popular-products .product-info {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 16px 16px 18px !important;
+}
+
+.popular-products .popular-card-body {
+    flex: 0 0 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+}
+
+.popular-products .product-info h3 {
+    margin: 0 !important;
+    font-size: 20px !important;
+}
+
+.popular-products .product-info p {
+    margin: 0 !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+    flex: 0 0 auto !important;
+    color: #42545f !important;
+}
+
+.popular-products .popular-card-price {
+    margin: 2px 0 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    flex: 0 0 auto !important;
+}
+
+.popular-products .popular-card-price .price {
+    font-size: 22px !important;
+}
+
+.popular-products .popular-card-actions {
+    flex: 0 0 auto !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.popular-products .popular-card-actions .btn {
+    width: 100% !important;
+    font-size: 16px !important;
+    padding: 10px 16px !important;
+    min-height: 44px !important;
+    text-align: center !important;
+    justify-content: center !important;
+}
+
+.popular-products .text-center > .btn-outline {
+    font-size: 21px !important;
+    min-height: 54px !important;
+    padding: 14px 40px !important;
+}
+
+/* —— Как это работает —— */
+.how-it-works .step h3 {
+    font-size: 22px !important;
+}
+
+.how-it-works .step p {
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+}
+
+.how-it-works .step-number {
+    width: 76px !important;
+    height: 76px !important;
+    font-size: 30px !important;
+}
+
+/* —— Корзина и оформление —— */
+.checkout-section .page-header h1 {
+    font-size: 48px !important;
+}
+
+.checkout-section .page-header p {
+    font-size: 24px !important;
+    line-height: 1.4 !important;
+}
+
+.checkout-section .constructor-flow-banner {
+    padding: 18px 22px !important;
+}
+
+.checkout-section .constructor-flow-text {
+    font-size: 20px !important;
+    line-height: 1.5 !important;
+}
+
+.checkout-section .order-flow-step {
+    font-size: 18px !important;
+    padding: 10px 16px !important;
+    gap: 10px !important;
+}
+
+.checkout-section .order-flow-step span {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 16px !important;
+}
+
+.checkout-section .cart-items-card h2 {
+    font-size: 28px !important;
+    margin-bottom: 24px !important;
+}
+
+.checkout-section .cart-select-all,
+.checkout-section .cart-selected-summary {
+    font-size: 18px !important;
+}
+
+.checkout-section .cart-select-all input,
+.checkout-section .cart-item-select input {
+    width: 22px !important;
+    height: 22px !important;
+}
+
+.checkout-section .cart-item-selectable {
+    padding: 22px !important;
+    gap: 18px !important;
+}
+
+.checkout-section .cart-item-preview {
+    width: 96px !important;
+    height: 96px !important;
+}
+
+.checkout-section .cart-item-preview i {
+    font-size: 40px !important;
+}
+
+.checkout-section .cart-item-body h3 {
+    font-size: 22px !important;
+    margin-bottom: 10px !important;
+}
+
+.checkout-section .cart-item-meta {
+    font-size: 18px !important;
+    gap: 10px 16px !important;
+}
+
+.checkout-section .cart-item-badge {
+    font-size: 16px !important;
+    margin-top: 10px !important;
+}
+
+.checkout-section .cart-item-price {
+    font-size: 28px !important;
+}
+
+.checkout-section .cart-item-selectable .remove-btn {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 18px !important;
+}
+
+.checkout-section .summary-header h3 {
+    font-size: 28px !important;
+}
+
+.checkout-section .summary-subtitle,
+.checkout-section .cart-summary-empty {
+    font-size: 18px !important;
+    line-height: 1.5 !important;
+}
+
+.checkout-section .summary-item,
+.checkout-section .summary-item-meta {
+    font-size: 18px !important;
+    padding: 14px 0 !important;
+}
+
+.checkout-section .summary-item-meta {
+    font-size: 16px !important;
+}
+
+.checkout-section .summary-total {
+    font-size: 26px !important;
+}
+
+.checkout-section .summary-item-muted {
+    font-size: 17px !important;
+}
+
+.checkout-section .btn-full.btn-large,
+.checkout-section #proceedToCheckout {
+    font-size: 20px !important;
+    min-height: 58px !important;
+    padding: 16px 26px !important;
+}
+
+.checkout-section .cart-empty-state .cart-empty-title {
+    font-size: 22px !important;
+}
+
+.checkout-section .cart-empty-state .cart-empty-note {
+    font-size: 18px !important;
+}
+
+.checkout-section .form-section h3 {
+    font-size: 26px !important;
+}
+
+.checkout-section .form-group label {
+    font-size: 20px !important;
+    margin-bottom: 10px !important;
+}
+
+.checkout-section .form-group input,
+.checkout-section .form-group textarea,
+.checkout-section .form-group select {
+    font-size: 20px !important;
+    padding: 16px 18px !important;
+    min-height: 56px !important;
+}
+
+.checkout-section .field-limit-hint,
+.checkout-section .pickup-address-hint,
+.checkout-section .payment-mode-hint,
+.checkout-section .post-map-empty {
+    font-size: 17px !important;
+}
+
+.checkout-section .pickup-map-link {
+    font-size: 17px !important;
+    padding: 14px 18px !important;
+}
+
+.checkout-section .payment-content span {
+    font-size: 18px !important;
+}
+
+.checkout-section .payment-content small,
+.checkout-section .payment-flow-steps {
+    font-size: 16px !important;
+}
+
+.checkout-section .payment-content i {
+    font-size: 40px !important;
+}
+
+.checkout-section .delivery-address-preview {
+    font-size: 18px !important;
+    padding: 16px 18px !important;
+}

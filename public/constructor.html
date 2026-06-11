@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конструктор макетов - PrintHub</title>
+    <link rel="stylesheet" href="css/style.css?v=20260604-cart-lg">
+    <link rel="stylesheet" href="css/auth.css?v=20260609-account-chip">
+    <link rel="stylesheet" href="css/responsive.css?v=20260609-nav-hover">
+    <link rel="stylesheet" href="css/ui-components.css?v=20260604-cart-lg">
+    <link rel="stylesheet" href="css/constructor.css?v=20260604-pick-cards-wide">
+    <link rel="stylesheet" href="css/typography-scale.css?v=20260604-nav-lg">
+    <link rel="stylesheet" href="css/page-readability.css?v=20260604-pick-cards-wide">
+    <link rel="stylesheet" href="css/cabinet-readability.css?v=20260609-password-toggle">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="constructor-page">
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-print"></i>
+                <h1>Print<span>Hub</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="constructor.html" class="active">Конструктор</a></li>
+                    <li><a href="calculator.html">Калькулятор</a></li>
+                    <li><a href="personal.html">Личный кабинет</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">Войти</button>
+                    <button class="btn btn-primary" id="registerBtn">Регистрация</button>
+                </div>
+                <div class="user-menu" id="userMenu" style="display: none;"></div>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <section class="constructor-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Онлайн-редактор макетов</h1>
+                <p>Шаблоны, текст и логотип — как в типографии: сразу в расчёт и заказ</p>
+            </div>
+
+            <div class="constructor-steps" id="stepIndicators">
+                <span class="constructor-step-badge is-active" data-step="1"><i class="fas fa-layer-group"></i> Категория</span>
+                <span class="constructor-step-badge" data-step="2"><i class="fas fa-box"></i> Продукт</span>
+                <span class="constructor-step-badge" data-step="3"><i class="fas fa-paint-brush"></i> Редактор</span>
+            </div>
+
+            <div class="constructor-panel is-visible" id="panelCategory">
+                <h2>Выберите категорию</h2>
+                <p class="panel-hint">Сначала определите тип продукции — от этого зависит размер холста</p>
+                <div class="category-grid" id="categoryGrid"></div>
+            </div>
+
+            <div class="constructor-panel" id="panelProduct">
+                <h2>Выберите продукт</h2>
+                <p class="panel-hint" id="productPanelHint"></p>
+                <div class="product-pick-grid" id="productGrid"></div>
+                <div class="constructor-back-row">
+                    <button type="button" class="btn-link" id="backToCategory">← Назад к категориям</button>
+                </div>
+            </div>
+
+            <div class="constructor-panel" id="panelEditor">
+                <div class="constructor-studio">
+                    <div class="editor-topbar">
+                        <div class="editor-topbar-info">
+                            <strong id="editorProductName">—</strong>
+                            <span id="editorFormatLabel">—</span>
+                        </div>
+                        <div class="editor-topbar-zoom">
+                            <label for="canvasZoom"><i class="fas fa-search-plus"></i> Масштаб</label>
+                            <input type="range" id="canvasZoom" min="55" max="130" value="100">
+                            <span id="canvasZoomValue" class="editor-zoom-percent">100%</span>
+                        </div>
+                    </div>
+
+                    <div class="constructor-editor-layout">
+                    <aside class="constructor-sidebar-left">
+                        <nav class="editor-tabs" role="tablist">
+                            <button type="button" class="editor-tab is-active" data-tab="templates" role="tab">Шаблоны</button>
+                            <button type="button" class="editor-tab" data-tab="text" role="tab">Текст</button>
+                            <button type="button" class="editor-tab" data-tab="upload" role="tab">Файлы</button>
+                        </nav>
+
+                        <div class="editor-tab-panel is-active" data-tab-panel="templates">
+                            <p class="template-section-hint">Готовые макеты — кликните, затем правьте на холсте</p>
+                            <div class="template-grid" id="templateGrid">
+                                <button type="button" class="template-pick" data-template="classic" title="Верхняя полоса и акцент слева">
+                                    <span class="template-pick-preview template-pick-preview--classic" aria-hidden="true"></span>
+                                    <span class="template-pick-label">Классика</span>
+                                </button>
+                                <button type="button" class="template-pick" data-template="modern-left" title="Акцентная колонка слева">
+                                    <span class="template-pick-preview template-pick-preview--modern-left" aria-hidden="true"></span>
+                                    <span class="template-pick-label">Слева</span>
+                                </button>
+                                <button type="button" class="template-pick" data-template="modern-right" title="Акцентная колонка справа">
+                                    <span class="template-pick-preview template-pick-preview--modern-right" aria-hidden="true"></span>
+                                    <span class="template-pick-label">Справа</span>
+                                </button>
+                                <button type="button" class="template-pick" data-template="footer-bold" title="Яркий подвал снизу">
+                                    <span class="template-pick-preview template-pick-preview--footer-bold" aria-hidden="true"></span>
+                                    <span class="template-pick-label">Снизу</span>
+                                </button>
+                                <button type="button" class="template-pick" data-template="centered" title="Центр и рамка">
+                                    <span class="template-pick-preview template-pick-preview--centered" aria-hidden="true"></span>
+                                    <span class="template-pick-label">Центр</span>
+                                </button>
+                                <button type="button" class="template-pick" data-template="split" title="Две вертикальные зоны">
+                                    <span class="template-pick-preview template-pick-preview--split" aria-hidden="true"></span>
+                                    <span class="template-pick-label">Деление</span>
+                                </button>
+                                <button type="button" class="template-pick" data-template="corner-glow" title="Декор в углу">
+                                    <span class="template-pick-preview template-pick-preview--corner-glow" aria-hidden="true"></span>
+                                    <span class="template-pick-label">Угол</span>
+                                </button>
+                                <button type="button" class="template-pick" data-template="diagonal" title="Диагональный акцент">
+                                    <span class="template-pick-preview template-pick-preview--diagonal" aria-hidden="true"></span>
+                                    <span class="template-pick-label">Диагональ</span>
+                                </button>
+                                <button type="button" class="template-pick" data-template="minimal" title="Лаконичный верх и низ">
+                                    <span class="template-pick-preview template-pick-preview--minimal" aria-hidden="true"></span>
+                                    <span class="template-pick-label">Минимум</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="editor-tab-panel" data-tab-panel="text">
+                            <span class="tool-section-title">Добавить надпись</span>
+                            <input type="text" id="designText" placeholder="Ваша компания" maxlength="80">
+                            <button type="button" class="btn btn-outline btn-sm" id="addTextBtn"><i class="fas fa-font"></i> Добавить на макет</button>
+                        </div>
+
+                        <div class="editor-tab-panel" data-tab-panel="upload">
+                            <span class="tool-section-title">Логотип или картинка</span>
+                            <label class="tool-file-label" for="logoUpload"><i class="fas fa-cloud-upload-alt"></i> Загрузить файл</label>
+                            <input type="file" id="logoUpload" class="tool-file-input" accept="image/png,image/jpeg,image/webp">
+                            <p class="tool-hint">PNG или JPG с прозрачным фоном — удобнее для визиток</p>
+                        </div>
+                    </aside>
+
+                    <main class="constructor-workspace">
+                        <div class="workspace-hints" id="workspaceHints">
+                            <span><i class="fas fa-border-style"></i> Красная рамка — безопасная зона печати</span>
+                            <span><i class="fas fa-hand-pointer"></i> Перетаскивайте элементы мышью</span>
+                            <span class="hint-dual-side" id="hintDualSide" hidden><i class="fas fa-clone"></i> Лицевая и оборот — отдельно</span>
+                        </div>
+
+                        <div class="side-switcher" id="sideSwitcher" hidden>
+                            <button type="button" class="side-switch-btn is-active" data-side="front">Лицевая сторона</button>
+                            <button type="button" class="side-switch-btn" data-side="back">Оборот</button>
+                        </div>
+
+                        <div class="product-mockup-wrap" id="productMockupWrap" data-mockup="flat">
+                            <div class="product-mockup-frame" id="productMockupFrame">
+                                <div class="mockup-shape-label" id="mockupShapeLabel"></div>
+                                <div class="constructor-canvas-box" id="canvasBox">
+                                    <canvas id="designCanvas"></canvas>
+                                    <div class="canvas-watermark-layer" id="canvasWatermarkLayer" aria-hidden="true"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="preview-3d-panel" id="preview3dPanel">
+                            <div class="preview-3d-header">
+                                <h4><i class="fas fa-cube"></i> Итог: вид как у товара</h4>
+                                <p class="tool-hint" id="preview3dHint">Поверните макет и посмотрите обе стороны</p>
+                            </div>
+                            <div class="preview-3d-scene" id="preview3dScene">
+                                <div class="preview-3d-spinner" id="preview3dSpinner">
+                                    <div class="preview-3d-face preview-3d-face--front" id="preview3dFront"></div>
+                                    <div class="preview-3d-face preview-3d-face--back" id="preview3dBack"></div>
+                                </div>
+                            </div>
+                            <div class="preview-3d-controls">
+                                <label for="preview3dRotate">Поворот</label>
+                                <input type="range" id="preview3dRotate" min="0" max="360" value="0">
+                                <button type="button" class="btn btn-outline btn-sm" id="preview3dAutoSpin"><i class="fas fa-sync-alt"></i> 360°</button>
+                                <button type="button" class="btn btn-outline btn-sm" id="preview3dRefresh"><i class="fas fa-redo"></i> Обновить</button>
+                            </div>
+                        </div>
+
+                        <div class="editor-footer">
+                            <button type="button" class="btn btn-outline" id="downloadPngBtn"><i class="fas fa-download"></i> Скачать превью</button>
+                            <button type="button" class="btn btn-primary btn-large" id="saveDesignBtn"><i class="fas fa-calculator"></i> Рассчитать и заказать</button>
+                        </div>
+                    </main>
+
+                    <aside class="constructor-sidebar-right">
+                        <h3 class="sidebar-right-title">Свойства</h3>
+                        <p class="tool-hint" id="selectionHint">Выберите объект на макете</p>
+
+                        <div class="props-block">
+                            <span class="tool-section-title">Палитра типографии</span>
+                            <div class="color-swatches" id="colorSwatches">
+                                <button type="button" class="color-swatch" data-color="#173243" style="--swatch:#173243" title="Тёмно-синий"></button>
+                                <button type="button" class="color-swatch" data-color="#1f3a4a" style="--swatch:#1f3a4a" title="Синий"></button>
+                                <button type="button" class="color-swatch" data-color="#d6672a" style="--swatch:#d6672a" title="Оранжевый"></button>
+                                <button type="button" class="color-swatch" data-color="#2d6a3e" style="--swatch:#2d6a3e" title="Зелёный"></button>
+                                <button type="button" class="color-swatch" data-color="#ffffff" style="--swatch:#ffffff" title="Белый"></button>
+                                <button type="button" class="color-swatch" data-color="#faf6f0" style="--swatch:#faf6f0" title="Кремовый"></button>
+                                <button type="button" class="color-swatch" data-color="#42545f" style="--swatch:#42545f" title="Серый"></button>
+                                <button type="button" class="color-swatch" data-color="#000000" style="--swatch:#000000" title="Чёрный"></button>
+                            </div>
+                        </div>
+
+                        <div class="props-block">
+                            <label class="tool-inline-label" for="bgColor">Фон макета</label>
+                            <input type="color" id="bgColor" value="#ffffff" title="Цвет фона">
+                            <label class="tool-inline-label" for="elementFillColor">Заливка / текст</label>
+                            <input type="color" id="elementFillColor" value="#173243" disabled>
+                            <label class="tool-inline-label tool-stroke-label" id="elementStrokeLabel" for="elementStrokeColor" hidden>Обводка / рамка</label>
+                            <input type="color" id="elementStrokeColor" value="#173243" disabled hidden>
+                            <label class="tool-inline-label tool-stroke-width-label" id="elementStrokeWidthLabel" for="elementStrokeWidth" hidden>Толщина обводки</label>
+                            <input type="range" id="elementStrokeWidth" min="0" max="16" value="0" disabled hidden>
+                        </div>
+
+                        <div class="props-block props-block-text" id="textPropsBlock" hidden>
+                            <label class="tool-inline-label" for="fontFamilySelect">Шрифт</label>
+                            <select id="fontFamilySelect" disabled>
+                                <option value="Segoe UI, Arial, sans-serif">Arial / Sans</option>
+                                <option value="Georgia, Times New Roman, serif">Georgia</option>
+                                <option value="Times New Roman, Times, serif">Times</option>
+                                <option value="Trebuchet MS, Helvetica, sans-serif">Trebuchet</option>
+                                <option value="Verdana, Geneva, sans-serif">Verdana</option>
+                            </select>
+                            <label class="tool-inline-label" for="fontSizeRange">Размер: <span id="fontSizeValue">—</span></label>
+                            <input type="range" id="fontSizeRange" min="10" max="120" value="24" disabled>
+                        </div>
+
+                        <div class="props-block props-block-layers">
+                            <span class="tool-section-title">Слои на макете</span>
+                            <p class="tool-hint layers-hint">Нажмите слой — выделится только он</p>
+                            <ul class="layers-list" id="layersList"></ul>
+                            <div class="layer-buttons">
+                                <button type="button" class="btn btn-outline btn-sm" id="layerForwardBtn" disabled><i class="fas fa-arrow-up"></i></button>
+                                <button type="button" class="btn btn-outline btn-sm" id="layerBackwardBtn" disabled><i class="fas fa-arrow-down"></i></button>
+                                <button type="button" class="btn btn-outline btn-sm" id="layerFrontBtn" disabled title="Спереди"><i class="fas fa-angle-double-up"></i></button>
+                                <button type="button" class="btn btn-outline btn-sm" id="layerBackBtn" disabled title="Сзади"><i class="fas fa-angle-double-down"></i></button>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm btn-danger-outline" id="deleteSelectedBtn"><i class="fas fa-trash-alt"></i> Удалить</button>
+                        </div>
+                    </aside>
+                    </div>
+                </div>
+                <div class="constructor-back-row">
+                    <button type="button" class="btn-link" id="backToProduct">← Назад к выбору продукта</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="constructor-toast" id="constructorToast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="js/api.js?v=20260529-ui"></script>
+    <script src="js/auth.js?v=20260609-account-chip"></script>
+    <script src="js/main.js?v=20260611-cart-compact"></script>
+    <script src="js/watermark.js?v=20260609-watermark-sm"></script>
+    <script src="js/constructor.js?v=20260611-cart-compact"></script>
+</body>
+</html>

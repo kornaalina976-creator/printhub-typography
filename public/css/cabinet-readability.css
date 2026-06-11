@@ -1,0 +1,839 @@
+/* ==========================================================================
+   Аккаунты: клиент, менеджер, админ — крупный текст на ВСЕХ страницах
+   Подключать последним везде, где есть auth.js
+   ========================================================================== */
+
+/* Шапки страниц — единый стиль (каталог, калькулятор, кабинеты, корзина…) */
+.page-header {
+    text-align: center !important;
+    margin-bottom: 28px !important;
+    padding: 24px 32px !important;
+}
+
+.page-header h1,
+.page-header #panelTitle {
+    font-size: 40px !important;
+    font-weight: 700 !important;
+    margin-bottom: 8px !important;
+    line-height: 1.15 !important;
+    color: #173243 !important;
+    text-shadow: none !important;
+}
+
+.page-header p,
+.page-header #panelSubtitle {
+    font-size: 22px !important;
+    font-weight: 500 !important;
+    color: #42545f !important;
+    margin: 0 auto !important;
+    line-height: 1.35 !important;
+    letter-spacing: 0.01em !important;
+    opacity: 1 !important;
+}
+
+.personal-cabinet .page-header,
+body.admin-page .personal-cabinet .page-header {
+    text-align: center !important;
+    padding: 24px 32px !important;
+}
+
+@media (max-width: 768px) {
+    .page-header h1,
+    .page-header #panelTitle {
+        font-size: 32px !important;
+    }
+
+    .page-header p,
+    .page-header #panelSubtitle {
+        font-size: 18px !important;
+    }
+
+    .page-header {
+        padding: 20px 20px !important;
+        margin-bottom: 22px !important;
+    }
+}
+
+.personal-cabinet .user-info h3 {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+}
+
+body.admin-page .user-info h3 {
+    font-size: 26px !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+    color: #173243 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    hyphens: manual !important;
+}
+
+.personal-cabinet .user-info p {
+    font-size: 18px !important;
+}
+
+.personal-cabinet .user-avatar {
+    flex: 0 0 auto !important;
+    width: 84px !important;
+    height: 84px !important;
+    min-width: 84px !important;
+    min-height: 84px !important;
+    max-width: 84px !important;
+    max-height: 84px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    font-size: 32px !important;
+    line-height: 1 !important;
+}
+
+body.admin-page .user-info p {
+    font-size: 18px !important;
+}
+
+.personal-cabinet .nav-item {
+    font-size: 18px !important;
+    padding: 15px 20px !important;
+}
+
+body.admin-page .nav-item {
+    font-size: 19px !important;
+    padding: 16px 20px !important;
+}
+
+.personal-cabinet .nav-item i {
+    font-size: 18px !important;
+}
+
+body.admin-page .nav-item i {
+    font-size: 20px !important;
+}
+
+.personal-cabinet .tab-header h2 {
+    font-size: 30px !important;
+}
+
+body.admin-page .tab-header h2 {
+    font-size: 36px !important;
+    line-height: 1.1 !important;
+}
+
+/* Фильтры заказов — клиент и менеджер, средний размер */
+.personal-orders-filter-chip,
+.cabinet-content .personal-orders-filter-chip,
+body.admin-page .admin-orders-filter-chip,
+body.admin-page .cabinet-content .admin-orders-filter-chip {
+    font-size: 19px !important;
+    font-weight: 600 !important;
+    padding: 12px 22px !important;
+    gap: 10px !important;
+    min-height: 50px !important;
+    background: linear-gradient(145deg, #d4e4ed 0%, #b8d0dc 100%) !important;
+    border: 1px solid rgba(27, 52, 68, 0.22) !important;
+}
+
+.personal-orders-filter-chip__count,
+body.admin-page .admin-orders-filter-chip__count,
+body.admin-page .cabinet-content .admin-orders-filter-chip .admin-orders-filter-chip__count {
+    font-size: 16px !important;
+    min-width: 30px !important;
+    padding: 4px 9px !important;
+}
+
+.personal-orders-filter-chips,
+body.admin-page .admin-orders-filter-chips {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: thin !important;
+    gap: 12px !important;
+    padding-bottom: 9px !important;
+    margin-bottom: 16px !important;
+}
+
+.personal-orders-filter-chip {
+    flex-shrink: 0 !important;
+}
+
+.cabinet-content .personal-orders-filter-chip.is-active,
+.cabinet-content .admin-orders-filter-chip.is-active,
+body.admin-page .cabinet-content .admin-orders-filter-chip.is-active {
+    background: linear-gradient(135deg, #1b3444, #2a5a73) !important;
+}
+
+.personal-orders-list-meta,
+.admin-orders-list-meta,
+body.admin-page .admin-orders-list-meta {
+    font-size: 20px !important;
+    margin-bottom: 18px !important;
+}
+
+/* Пагинация */
+.personal-page-btn,
+.personal-page-num,
+.personal-page-info,
+body.admin-page .admin-clients-pagination button,
+body.admin-page .admin-clients-pagination a,
+body.admin-page .admin-orders-pagination button,
+body.admin-page .admin-orders-pagination a {
+    font-size: 17px !important;
+}
+
+body.admin-page .admin-clients-pagination button,
+body.admin-page .admin-clients-pagination a,
+body.admin-page .admin-orders-pagination button,
+body.admin-page .admin-orders-pagination a {
+    font-size: 16px !important;
+}
+
+.personal-page-num,
+body.admin-page .admin-clients-pagination a {
+    min-width: 46px !important;
+    height: 46px !important;
+}
+
+.personal-page-btn {
+    padding: 11px 16px !important;
+}
+
+/* Тулбар заказов */
+.orders-toolbar .select-all-checkbox,
+.orders-toolbar .select-all-checkbox span {
+    font-size: 17px !important;
+}
+
+/* Карточки заказов — компактные блоки, крупный текст (все аккаунты) */
+.orders-list,
+.personal-orders-grid,
+body.admin-page .admin-orders-grid {
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.cabinet-content .order-card,
+body.admin-page .admin-order-card,
+body.admin-page .order-card {
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.order-header,
+body.admin-page .admin-order-card__head {
+    margin-bottom: 8px !important;
+    padding-bottom: 8px !important;
+    gap: 8px !important;
+}
+
+.order-info h3,
+body.admin-page .admin-order-card__id,
+.cabinet-content .order-info h3 {
+    font-size: 27px !important;
+    font-weight: 800 !important;
+    margin-bottom: 2px !important;
+    line-height: 1.15 !important;
+}
+
+.order-date,
+.order-user,
+body.admin-page .admin-order-card__date,
+.cabinet-content .order-date,
+.cabinet-content .order-user {
+    font-size: 17px !important;
+}
+
+.order-status,
+body.admin-page .order-status-badge__value,
+.cabinet-content .order-status {
+    font-size: 17px !important;
+    padding: 8px 16px !important;
+    font-weight: 700 !important;
+}
+
+body.admin-page .order-status-badge__label {
+    font-size: 15px !important;
+}
+
+body.admin-page .order-status-badge {
+    padding: 8px 14px !important;
+    min-width: 130px !important;
+}
+
+.order-details,
+body.admin-page .admin-order-items {
+    margin-bottom: 8px !important;
+}
+
+.product-item,
+.product-item span,
+.product-item strong,
+.cabinet-content .product-item,
+.cabinet-content .product-item span {
+    font-size: 19px !important;
+    padding: 6px 0 !important;
+    line-height: 1.35 !important;
+}
+
+.order-total,
+body.admin-page .admin-order-total-bar strong,
+.cabinet-content .order-total {
+    font-size: 27px !important;
+    font-weight: 800 !important;
+}
+
+body.admin-page .admin-order-total-bar {
+    padding: 8px 10px !important;
+    margin-bottom: 8px !important;
+}
+
+body.admin-page .admin-order-total-bar span {
+    font-size: 17px !important;
+}
+
+.order-delivery-info,
+.order-payment-info,
+.cabinet-content .order-delivery-info,
+.cabinet-content .order-payment-info {
+    font-size: 18px !important;
+    line-height: 1.4 !important;
+    padding: 8px 10px !important;
+    margin-top: 6px !important;
+}
+
+.cabinet-content .order-total {
+    margin: 8px -12px -10px !important;
+    padding: 10px 12px !important;
+}
+
+body.admin-page .admin-order-client {
+    margin-bottom: 8px !important;
+    padding: 8px 10px !important;
+}
+
+body.admin-page .admin-order-client__info strong {
+    font-size: 19px !important;
+}
+
+body.admin-page .admin-order-client__chips span,
+body.admin-page .admin-order-item__meta {
+    font-size: 17px !important;
+    line-height: 1.35 !important;
+}
+
+body.admin-page .admin-order-item {
+    padding: 6px 8px !important;
+}
+
+body.admin-page .admin-order-item__main strong {
+    font-size: 19px !important;
+}
+
+body.admin-page .admin-order-item__params {
+    font-size: 16px !important;
+}
+
+body.admin-page .admin-order-item__price {
+    font-size: 19px !important;
+}
+
+body.admin-page .admin-order-meta {
+    padding: 6px 8px !important;
+}
+
+body.admin-page .admin-order-meta__label {
+    font-size: 15px !important;
+}
+
+body.admin-page .admin-order-meta__value {
+    font-size: 17px !important;
+}
+
+body.admin-page .admin-order-comment {
+    padding: 8px 10px !important;
+    margin-bottom: 8px !important;
+    font-size: 17px !important;
+}
+
+body.admin-page .admin-order-items__title {
+    font-size: 15px !important;
+    margin-bottom: 4px !important;
+}
+
+.cabinet-content .order-actions .btn,
+body.admin-page .order-actions .btn {
+    font-size: 15px !important;
+    min-height: 44px !important;
+    padding: 10px 16px !important;
+}
+
+/* Профиль — форма */
+.cabinet-content .profile-form label,
+.cabinet-content .form-group label {
+    font-size: 18px !important;
+}
+
+.cabinet-content .profile-form input,
+.cabinet-content .profile-form select,
+.cabinet-content .profile-form textarea,
+.cabinet-content .form-group input,
+.cabinet-content .form-group select,
+.cabinet-content .form-group textarea {
+    font-size: 18px !important;
+    min-height: 50px !important;
+    padding: 14px 16px !important;
+}
+
+/* Сохранённые расчёты */
+.calc-info h4 {
+    font-size: 20px !important;
+}
+
+.calc-info p {
+    font-size: 17px !important;
+}
+
+.calc-date {
+    font-size: 15px !important;
+}
+
+.calc-price,
+.calc-history-price {
+    font-size: 24px !important;
+}
+
+.calc-history-info h4,
+.calc-history-info p,
+.no-history,
+.empty-state p {
+    font-size: 17px !important;
+}
+
+.empty-state h3 {
+    font-size: 24px !important;
+}
+
+/* Настройки */
+.settings-section h3 {
+    font-size: 22px !important;
+}
+
+.settings-section p,
+.setting-item,
+.settings-note,
+.settings-description {
+    font-size: 17px !important;
+    line-height: 1.5 !important;
+}
+
+/* Админ: статистика — адаптив, без налезания цифр */
+body.admin-page .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)) !important;
+}
+
+body.admin-page .stat-card {
+    min-width: 0 !important;
+    overflow: hidden !important;
+}
+
+body.admin-page .stat-info {
+    min-width: 0 !important;
+    flex: 1 !important;
+    overflow: hidden !important;
+}
+
+body.admin-page .stat-info h3 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    font-size: clamp(16px, 2.2vw, 20px) !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+    max-width: 100% !important;
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+    margin: 0 0 4px !important;
+}
+
+body.admin-page .stat-info p {
+    font-size: 13px !important;
+    margin: 0 !important;
+}
+
+body.admin-page .status-stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)) !important;
+}
+
+body.admin-page .stats-section h3 {
+    font-size: 17px !important;
+}
+
+body.admin-page .admin-orders-search input {
+    font-size: 17px !important;
+    padding: 12px 44px 12px 18px !important;
+    min-height: 48px !important;
+}
+
+body.admin-page .admin-clients-summary-value {
+    font-size: 28px !important;
+}
+
+body.admin-page .admin-clients-summary-label {
+    font-size: 16px !important;
+}
+
+/* Верхнее меню — крупное (не трогать при правках блока с фамилией) */
+header nav a,
+.header-container nav ul li a,
+nav ul li a {
+    font-size: 20px !important;
+    min-height: 52px !important;
+    padding: 14px 22px !important;
+    font-weight: 600 !important;
+}
+
+/* Плашка с именем — тот же шрифт, что у пункта «Панель менеджера» в nav */
+.account-user-chip,
+.account-open-btn {
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    min-height: 52px !important;
+    padding: 14px 22px !important;
+    line-height: 1 !important;
+}
+
+.account-user-chip,
+.account-open-btn,
+.account-open-name {
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.01em !important;
+}
+
+.account-open-name {
+    display: inline-flex !important;
+    align-items: center !important;
+    align-self: center !important;
+    line-height: 1.15 !important;
+}
+
+.account-open-avatar {
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    align-self: center !important;
+    background: none !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.account-open-avatar .fas,
+.account-open-avatar i {
+    font-size: 22px !important;
+    color: #b4551d !important;
+    line-height: 1 !important;
+}
+
+.account-menu-btn {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 20px !important;
+}
+
+.account-drawer-panel {
+    width: min(360px, 100vw) !important;
+    padding: 24px 20px 28px !important;
+}
+
+.account-drawer-name {
+    font-size: 22px !important;
+}
+
+.account-drawer-email {
+    font-size: 16px !important;
+}
+
+.account-drawer-accounts-title,
+.login-saved-accounts-title {
+    font-size: 14px !important;
+}
+
+.account-drawer-accounts-hint,
+.account-drawer-accounts-limit {
+    font-size: 16px !important;
+}
+
+.account-switch-meta strong,
+.login-saved-account-btn strong {
+    font-size: 17px !important;
+}
+
+.account-switch-meta span,
+.login-saved-account-btn span {
+    font-size: 15px !important;
+}
+
+.account-switch-item,
+.login-saved-account-btn {
+    padding: 12px 14px !important;
+}
+
+.account-drawer-link {
+    font-size: 17px !important;
+    padding: 14px 16px !important;
+}
+
+.account-drawer-link i {
+    font-size: 18px !important;
+    width: 20px !important;
+}
+
+.dropdown-menu a {
+    font-size: 17px !important;
+    padding: 14px 18px !important;
+}
+
+.modal-content h2 {
+    font-size: 26px !important;
+}
+
+.modal-content .form-group label,
+.auth-form label {
+    font-size: 18px !important;
+}
+
+.modal-content .form-group input,
+.modal-content .form-group select,
+.auth-form input,
+.auth-form select {
+    font-size: 18px !important;
+    min-height: 50px !important;
+    padding: 14px 16px !important;
+}
+
+.modal-content .password-input-wrapper input,
+.auth-form .password-input-wrapper input {
+    padding-right: 3rem !important;
+}
+
+.modal-footer p,
+.form-options,
+.form-options label,
+.forgot-password,
+.test-account-item,
+.staff-credentials-intro {
+    font-size: 16px !important;
+}
+
+.staff-credentials-row dt {
+    font-size: 13px !important;
+}
+
+.staff-credentials-row dd {
+    font-size: 17px !important;
+}
+
+.staff-credentials-row code,
+.staff-credentials-note,
+.staff-credentials-note code {
+    font-size: 15px !important;
+}
+
+.error-message {
+    font-size: 15px !important;
+}
+
+.auth-message p {
+    font-size: 17px !important;
+}
+
+/* Админ: карточки клиентов — −3px от предыдущего */
+body.admin-page .admin-clients-summary-item {
+    padding: 10px 18px !important;
+}
+
+body.admin-page .admin-clients-summary-note {
+    font-size: 15px !important;
+}
+
+body.admin-page .admin-clients-search input {
+    font-size: 17px !important;
+    min-height: 50px !important;
+}
+
+body.admin-page .admin-client-avatar {
+    width: 62px !important;
+    height: 62px !important;
+    font-size: 20px !important;
+}
+
+body.admin-page .admin-client-name {
+    font-size: 20px !important;
+}
+
+body.admin-page .admin-client-subtitle {
+    font-size: 16px !important;
+}
+
+body.admin-page .admin-client-orders-pill span {
+    font-size: 22px !important;
+}
+
+body.admin-page .admin-client-orders-pill small {
+    font-size: 12px !important;
+}
+
+body.admin-page .admin-client-detail-label {
+    font-size: 14px !important;
+}
+
+body.admin-page .admin-client-detail-value {
+    font-size: 16px !important;
+}
+
+body.admin-page .admin-client-detail--accent .admin-client-detail-value {
+    font-size: 18px !important;
+    white-space: nowrap !important;
+}
+
+body.admin-page .admin-client-address {
+    font-size: 15px !important;
+}
+
+body.admin-page .admin-client-card-action {
+    font-size: 16px !important;
+}
+
+/* Кабинет и шапка — стандартные боковые поля как на сайте */
+body.admin-page header .container,
+.personal-cabinet > .container,
+body.admin-page .personal-cabinet > .container {
+    width: min(1440px, calc(100% - clamp(32px, 5vw, 80px))) !important;
+    max-width: none !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Блоки заказов — на ⅛ уже от правого края (полчетверти, все аккаунты) */
+@media (max-width: 768px) {
+    body.admin-page header .container,
+    .personal-cabinet > .container,
+    body.admin-page .personal-cabinet > .container {
+        width: min(100%, calc(100% - 24px)) !important;
+    }
+
+    .orders-list,
+    .personal-orders-grid,
+    body.admin-page .admin-orders-grid {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* Личный кабинет — шире боковая панель, круглый аватар */
+body:has(.personal-cabinet) .cabinet-layout {
+    grid-template-columns: 360px minmax(0, 1fr) !important;
+    gap: 32px !important;
+}
+
+body:has(.personal-cabinet) .cabinet-sidebar {
+    padding: 32px 28px !important;
+}
+
+body:has(.personal-cabinet) .user-profile {
+    align-items: center !important;
+    gap: 18px !important;
+}
+
+/* Панель менеджера — крупнее боковая колонка */
+body.admin-page .cabinet-layout {
+    grid-template-columns: 340px minmax(0, 1fr) !important;
+    gap: 24px !important;
+}
+
+body.admin-page .cabinet-sidebar {
+    padding: 28px 24px !important;
+    border-radius: 20px !important;
+}
+
+body.admin-page .user-profile {
+    gap: 16px !important;
+    margin-bottom: 28px !important;
+    padding-bottom: 22px !important;
+}
+
+body.admin-page .user-avatar,
+body.admin-page .admin-avatar {
+    flex: 0 0 auto !important;
+    width: 72px !important;
+    height: 72px !important;
+    min-width: 72px !important;
+    min-height: 72px !important;
+    max-width: 72px !important;
+    max-height: 72px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    font-size: 28px !important;
+    line-height: 1 !important;
+}
+
+/* Белый блок кабинета — по высоте контента, без пустого хвоста */
+body.admin-page .cabinet-layout,
+body:has(.personal-cabinet) .cabinet-layout {
+    align-items: start !important;
+    min-height: 0 !important;
+}
+
+body.admin-page .cabinet-sidebar,
+body:has(.personal-cabinet) .cabinet-sidebar {
+    height: fit-content !important;
+    align-self: start !important;
+    margin-top: 0 !important;
+}
+
+body.admin-page .cabinet-sidebar {
+    position: static !important;
+    top: auto !important;
+}
+
+body.admin-page .cabinet-content,
+body:has(.personal-cabinet) .cabinet-content {
+    min-height: 0 !important;
+    align-self: start !important;
+    margin-top: 0 !important;
+}
+
+body.admin-page .cabinet-content {
+    padding: 28px 24px !important;
+}
+
+/* Шапка «Заказы» — заголовок, поиск и статусы в одной гармонии */
+body.admin-page .tab-header,
+body.admin-page .admin-orders-tab-header {
+    align-items: center !important;
+    gap: 20px !important;
+    margin-bottom: 22px !important;
+    padding-bottom: 20px !important;
+}
+
+body.admin-page .admin-orders-search {
+    flex: 1 1 320px !important;
+    max-width: 420px !important;
+}
+
+body.admin-page .admin-orders-filter-chips {
+    gap: 12px !important;
+    margin-bottom: 16px !important;
+    padding-bottom: 9px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+}

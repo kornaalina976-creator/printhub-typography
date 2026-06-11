@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления - PrintHub</title>
+    <link rel="stylesheet" href="css/style.css?v=20260604-cart-lg">
+    <link rel="stylesheet" href="css/auth.css?v=20260611-chip-nav-font">
+    <link rel="stylesheet" href="css/responsive.css?v=20260609-cabinet-nav">
+    <link rel="stylesheet" href="css/ui-components.css?v=20260609-cabinet-nav">
+    <link rel="stylesheet" href="css/peronal.css?v=20260611-sidebar">
+    <link rel="stylesheet" href="css/typography-scale.css?v=20260604-nav-lg">
+    <link rel="stylesheet" href="css/cabinet-readability.css?v=20260611-chip-nav-font">
+    <link rel="stylesheet" href="css/admin.css?v=20260611-printer-font">
+    <link rel="stylesheet" href="css/order-mockup-viewer.css?v=20260612-mockup-url">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+    (function () {
+        try {
+            var raw = localStorage.getItem('currentUser');
+            if (!raw) return;
+            var user = JSON.parse(raw);
+            if (!user || !user.role) return;
+            document.addEventListener('DOMContentLoaded', function () {
+                document.body.classList.add('admin-role-' + user.role);
+                document.body.dataset.staffRole = user.role;
+                var nameEl = document.getElementById('adminName');
+                var emailEl = document.getElementById('adminEmail');
+                var names = { manager: 'Менеджер', admin: 'Администратор', printer: 'Печатник' };
+                if (nameEl) nameEl.textContent = names[user.role] || user.name || 'Сотрудник';
+                if (emailEl) emailEl.textContent = user.email || '';
+            });
+        } catch (e) {}
+    })();
+    </script>
+</head>
+<body class="admin-page">
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-print"></i>
+                <h1>Print<span>Hub</span></h1>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="admin.html" class="active" id="headerPanelLink">Панель</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="user-menu" id="userMenu" style="display: none;"></div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admin Panel -->
+    <section class="personal-cabinet">
+        <div class="container">
+            <div class="page-header">
+                <h1 id="panelTitle">Панель</h1>
+                <p id="panelSubtitle"></p>
+            </div>
+
+            <div class="cabinet-layout">
+                <!-- Sidebar -->
+                <div class="cabinet-sidebar">
+                    <div class="user-profile">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info">
+                            <h3 id="adminName">Сотрудник</h3>
+                            <p id="adminEmail"></p>
+                        </div>
+                    </div>
+
+                    <nav class="cabinet-nav" id="cabinetNav">
+                        <a href="#orders" class="nav-item" data-tab="orders" data-role-nav="manager printer">
+                            <i class="fas fa-shopping-bag"></i>
+                            Заказы
+                        </a>
+                        <a href="#statistics" class="nav-item" data-tab="statistics" data-role-nav="admin">
+                            <i class="fas fa-chart-bar"></i>
+                            Статистика
+                        </a>
+                        <a href="#users" class="nav-item" data-tab="users" data-role-nav="manager admin">
+                            <i class="fas fa-users"></i>
+                            Клиенты
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Content -->
+                <div class="cabinet-content">
+                    <!-- Tab: Orders (менеджер) -->
+                    <div class="tab-content" id="ordersTab" data-role-tab="manager printer">
+                        <div class="tab-header admin-orders-tab-header">
+                            <h2>Заказы</h2>
+                            <div class="admin-orders-search">
+                                <input type="search" id="adminOrderSearch" placeholder="Поиск: № заказа, клиент, телефон..." autocomplete="off">
+                                <i class="fas fa-search" aria-hidden="true"></i>
+                            </div>
+                        </div>
+                        <div class="admin-orders-filter-chips" id="adminOrdersFilterChips" role="tablist" aria-label="Фильтр заказов"></div>
+                        <p class="admin-orders-list-meta" id="adminOrdersListMeta" aria-live="polite"></p>
+                        <div class="orders-list" id="adminOrdersList"></div>
+                    </div>
+
+                    <!-- Tab: Statistics (администратор) -->
+                    <div class="tab-content" id="statisticsTab" data-role-tab="admin">
+                        <div class="tab-header">
+                            <h2>Статистика</h2>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="totalOrders">0</h3>
+                                    <p>Всего заказов</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="totalUsers">0</h3>
+                                    <p>Клиентов</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-ruble-sign"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="totalRevenue">0 ₽</h3>
+                                    <p>Общая выручка</p>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="averageOrder">0 ₽</h3>
+                                    <p>Средний чек заказа</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-details">
+                            <div class="stats-section">
+                                <h3>Статистика по статусам заказов</h3>
+                                <div class="status-stats">
+                                    <div class="status-stat-item">
+                                        <span class="status-badge status-new">Новые</span>
+                                        <span id="newOrdersCount">0</span>
+                                    </div>
+                                    <div class="status-stat-item">
+                                        <span class="status-badge status-processing">В работе</span>
+                                        <span id="processingOrdersCount">0</span>
+                                    </div>
+                                    <div class="status-stat-item">
+                                        <span class="status-badge status-ready">Готовы</span>
+                                        <span id="readyOrdersCount">0</span>
+                                    </div>
+                                    <div class="status-stat-item">
+                                        <span class="status-badge status-completed">Завершены</span>
+                                        <span id="completedOrdersCount">0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Tab: Users (администратор) -->
+                    <div class="tab-content" id="usersTab" data-role-tab="manager admin">
+                        <div class="tab-header">
+                            <h2>Клиенты</h2>
+                            <div class="search-box admin-clients-search">
+                                <input type="text" placeholder="Поиск по имени, email или телефону..." id="userSearch">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+
+                        <div class="users-list" id="usersList">
+                            <!-- Users loaded by JavaScript -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-print"></i>
+                        <h2>Print<span>Hub</span></h2>
+                    </div>
+                    <p>Профессиональная полиграфия онлайн с 2026 года</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-phone"></i> +7 (495) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@printhub.ru</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Москва, ул. Полиграфистов, 15</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Часы работы</h3>
+                    <p>Пн-Пт: 9:00 - 18:00</p>
+                    <p>Сб: 10:00 - 16:00</p>
+                    <p>Вс: выходной</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 PrintHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js?v=20260611-working"></script>
+    <script src="js/main.js"></script>
+    <script src="js/watermark.js?v=20260609-watermark-sm"></script>
+    <script src="js/order-mockup-viewer.js?v=20260612-mockup-url"></script>
+    <script src="js/admin.js?v=20260612-mockup-url"></script>
+</body>
+</html>

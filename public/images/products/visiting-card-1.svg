@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f6ede3"/><stop offset="100%" stop-color="#e5d0b8"/></linearGradient></defs>
+  <rect width="1200" height="900" fill="url(#g)"/>
+  <rect x="220" y="260" width="760" height="380" rx="28" fill="#fff7ef" stroke="#8f6b4f" stroke-width="6"/>
+  <text x="600" y="430" text-anchor="middle" font-family="Arial" font-size="64" fill="#1f313b">Визитки - ракурс 1</text>
+  <text x="600" y="500" text-anchor="middle" font-family="Arial" font-size="34" fill="#42545f">Классический макет</text>
+</svg>

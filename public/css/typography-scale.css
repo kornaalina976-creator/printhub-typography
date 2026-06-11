@@ -1,0 +1,254 @@
+/* ==========================================================================
+   PrintHub — глобально крупнее текст и кнопки (подключать ПОСЛЕДНИМ)
+   ========================================================================== */
+
+html {
+    font-size: 18px;
+}
+
+body {
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+/* —— Кнопки —— */
+.btn,
+button.btn,
+a.btn,
+input[type="submit"].btn,
+input[type="button"].btn,
+.popular-products .product-price .btn,
+.popular-products .popular-card-actions .btn,
+.product-price .btn,
+.product-card .btn,
+.modal-content .btn,
+.auth-form .btn,
+.auth-buttons .btn,
+.hero-actions .btn,
+.cart-empty-state .btn,
+.empty-cart .btn,
+.cabinet-content .btn,
+.personal-cabinet .btn,
+body.admin-page .btn,
+.calc-actions .btn,
+.calc-history-actions .btn,
+.order-actions .btn,
+.tool-section .btn {
+    font-size: 18px !important;
+    min-height: 48px !important;
+}
+
+.btn-large {
+    font-size: 20px !important;
+    min-height: 54px !important;
+}
+
+.btn-sm {
+    font-size: 16px !important;
+    min-height: 42px !important;
+}
+
+/* —— Верхнее меню: Главная, Каталог, Конструктор… —— */
+header nav a,
+header nav ul li a,
+.header-container nav a,
+nav ul li a {
+    font-size: 20px !important;
+    min-height: 52px !important;
+    padding: 14px 22px !important;
+    font-weight: 600 !important;
+}
+
+.cabinet-nav .nav-item {
+    font-size: 17px !important;
+    min-height: 50px !important;
+    padding: 14px 20px !important;
+}
+
+.logo h1,
+.logo span {
+    font-size: 1.35rem !important;
+}
+
+/* —— Формы —— */
+.form-group label,
+.modal-content label,
+.auth-form label {
+    font-size: 17px !important;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.modal-content input,
+.modal-content select,
+.modal-content textarea,
+.auth-form input,
+.auth-form select {
+    font-size: 17px !important;
+}
+
+/* —— Абзацы и подписи (было 12–14px) —— */
+p,
+li,
+td,
+th,
+label,
+.product-info p,
+.feature-card p,
+.step p,
+.hero-text p,
+.popular-products .product-info p,
+.constructor-flow-text,
+.calc-history-info p,
+.stat-info p,
+.user-info-card p,
+.readiness-summary,
+.sbp-pay-hint,
+.sbp-pay-purpose,
+.sbp-qr-error,
+.checkout-sbp-qr-note,
+.pickup-address-hint,
+.field-limit-hint,
+.pickup-map-link,
+.post-map-empty,
+.popular-loading,
+.test-account-item,
+.form-options,
+.modal-footer p {
+    font-size: 16px !important;
+}
+
+footer .footer-section p,
+footer .footer-section a,
+footer .footer-section li {
+    font-size: 18px !important;
+    line-height: 1.55 !important;
+}
+
+footer .footer-section h3 {
+    font-size: 24px !important;
+}
+
+footer .footer-bottom p {
+    font-size: 17px !important;
+}
+
+footer .footer-section .logo h2 {
+    font-size: 34px !important;
+}
+
+footer .footer-section .logo i {
+    font-size: 30px !important;
+}
+
+.hero-text h2 {
+    font-size: clamp(40px, 4.5vw, 58px) !important;
+}
+
+.hero-text p {
+    font-size: 21px !important;
+    line-height: 1.55 !important;
+}
+
+.hero-actions .btn,
+.hero-actions .btn-large {
+    font-size: 22px !important;
+    min-height: 56px !important;
+    padding: 14px 34px !important;
+}
+
+/* —— Мелкие подписи (было 12–13px) —— */
+.order-flow-step,
+.locked-params-hint,
+.circulation-hint,
+.circulation-min-hint,
+.urgency-hint,
+.constructor-upload-note,
+.calc-history-date,
+.cart-count,
+.status-badge,
+.personal-page-info {
+    font-size: 15px !important;
+}
+
+.order-flow-step span,
+.upload-info {
+    font-size: 14px !important;
+}
+
+/* —— Заголовки секций чуть крупнее —— */
+.section-title {
+    font-size: clamp(30px, 3.2vw, 40px) !important;
+}
+
+.feature-card h3 {
+    font-size: 22px !important;
+}
+
+.feature-card p {
+    font-size: 17px !important;
+    line-height: 1.5 !important;
+}
+
+.feature-card .fas,
+.feature-card .fa-solid {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900 !important;
+    font-size: 54px !important;
+}
+
+.how-it-works .step h3 {
+    font-size: 22px !important;
+}
+
+.how-it-works .step p {
+    font-size: 17px !important;
+    line-height: 1.55 !important;
+}
+
+.how-it-works .step-number {
+    width: 76px !important;
+    height: 76px !important;
+    font-size: 30px !important;
+}
+
+.page-header h1,
+.page-header #panelTitle {
+    font-size: clamp(32px, 4vw, 40px) !important;
+}
+
+.page-header p,
+.page-header #panelSubtitle {
+    font-size: clamp(18px, 2.2vw, 22px) !important;
+    font-weight: 500 !important;
+    color: #42545f !important;
+}
+
+/* Outline-кнопки — без белого фона */
+.btn-outline:not(#loginBtn) {
+    color: #173243 !important;
+    background: linear-gradient(145deg, #d4e4ed 0%, #b8d0dc 100%) !important;
+    border-color: rgba(27, 52, 68, 0.28) !important;
+    box-shadow: 0 4px 14px rgba(23, 50, 67, 0.1) !important;
+}
+
+.btn-outline:not(#loginBtn):hover:not(:disabled),
+.btn-outline:not(#loginBtn):focus-visible:not(:disabled) {
+    color: #fffdf9 !important;
+    background: linear-gradient(145deg, #1b3444 0%, #2a5068 100%) !important;
+    border-color: rgba(27, 52, 68, 0.4) !important;
+}
+
+/* «Войти» — тёмная кнопка */
+#loginBtn.btn-outline {
+    color: #fffdf9 !important;
+    background: linear-gradient(145deg, #1b3444 0%, #2a5068 100%) !important;
+    border-color: rgba(27, 52, 68, 0.35) !important;
+}
+
+#loginBtn.btn-outline:hover,
+#loginBtn.btn-outline:focus-visible {
+    color: #fffdf9 !important;
+    background: linear-gradient(145deg, #152a38 0%, #234558 100%) !important;
+}

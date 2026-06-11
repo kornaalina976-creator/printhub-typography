@@ -1,0 +1,190 @@
+.order-mockups-section {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(31, 58, 74, 0.1);
+}
+
+.order-mockups-section__title {
+    margin: 0 0 12px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #173243;
+}
+
+.order-mockups-section__title i {
+    margin-right: 8px;
+    color: #d6672a;
+}
+
+.order-mockups-grid {
+    display: grid;
+    gap: 14px;
+}
+
+.order-mockup-viewer {
+    padding: 14px 16px 16px;
+    background: linear-gradient(145deg, #f8f3eb, #f1e8dc);
+    border: 1px solid rgba(31, 58, 74, 0.12);
+    border-radius: 12px;
+}
+
+.order-mockup-viewer__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    margin-bottom: 12px;
+}
+
+.order-mockup-viewer__head strong {
+    color: #173243;
+    font-size: 16px;
+}
+
+.order-mockup-viewer__hint {
+    font-size: 14px;
+    color: #6b7f8c;
+}
+
+.order-mockup-scene {
+    perspective: 900px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.9), rgba(214, 103, 42, 0.08));
+    border-radius: 10px;
+}
+
+.order-mockup-spinner {
+    position: relative;
+    width: 220px;
+    height: 130px;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+    transition: transform 0.08s linear;
+}
+
+.order-mockup-spinner.is-auto-spin {
+    transition: none;
+}
+
+.order-mockup-face {
+    position: absolute;
+    inset: 0;
+    background-color: #fff;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(23, 50, 67, 0.22);
+    backface-visibility: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.order-mockup-face--back {
+    transform: rotateY(180deg);
+}
+
+.order-mockup-face--missing {
+    background-image: none !important;
+    background-color: #f3ece2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.order-mockup-face--missing::after {
+    content: 'Макет недоступен';
+    font-size: 12px;
+    color: #8a6b55;
+    text-align: center;
+    padding: 8px;
+}
+
+.order-mockup-spinner[data-mockup="badge"] {
+    width: 120px;
+    height: 190px;
+}
+
+.order-mockup-spinner[data-mockup="flyer"] {
+    width: 160px;
+    height: 220px;
+}
+
+.order-mockup-spinner[data-mockup="calendar-trio"] {
+    width: 260px;
+    height: 110px;
+}
+
+.order-mockup-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+}
+
+.order-mockup-controls__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #173243;
+}
+
+.order-mockup-rotate {
+    flex: 1;
+    min-width: 120px;
+    accent-color: #d6672a;
+}
+
+.order-mockup-viewer--compact .order-mockup-scene {
+    height: 190px;
+}
+
+.admin-order-card .order-mockups-section {
+    margin-top: 14px;
+    padding-top: 14px;
+}
+
+.order-mockup-flat-preview {
+    margin-top: 12px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid rgba(31, 58, 74, 0.1);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.order-mockup-flat-preview img {
+    max-width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.order-mockup-download {
+    text-decoration: none;
+}
+
+.order-mockups-section--empty .order-mockups-empty {
+    margin: 0;
+    font-size: 15px;
+    color: #6b7f8c;
+    line-height: 1.5;
+}
+
+.order-mockups-section--empty .order-mockups-empty a {
+    color: #d6672a;
+    font-weight: 600;
+}
+
+@media (max-width: 640px) {
+    .order-mockup-scene {
+        height: 200px;
+    }
+
+    .order-mockup-spinner {
+        width: 190px;
+        height: 112px;
+    }
+}
