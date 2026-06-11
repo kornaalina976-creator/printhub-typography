@@ -1,4 +1,4 @@
-FROM php:8.2-cli-bookworm
+FROM php:8.4-cli-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git unzip sqlite3 libsqlite3-dev \
@@ -17,7 +17,8 @@ COPY . .
 RUN composer dump-autoload --optimize \
     && mkdir -p storage/framework/{cache,sessions,views} storage/logs bootstrap/cache database \
     && touch database/database.sqlite \
-    && chmod -R 775 storage bootstrap/cache
+    && chmod -R 775 storage bootstrap/cache \
+    && chmod +x docker/entrypoint.sh
 
 ENV APP_ENV=production \
     APP_DEBUG=false \
@@ -28,10 +29,6 @@ ENV APP_ENV=production \
     CACHE_STORE=file \
     QUEUE_CONNECTION=sync
 
-EXPOSE 8000
+EXPOSE 10000
 
-CMD php artisan config:clear \
-    && php artisan migrate --force \
-    && php artisan db:seed --force \
-    && php artisan storage:link \
-    && php artisan serve --host=0.0.0.0 --port=${PORT:-8000}
+CMD ["docker/entrypoint.sh"]
